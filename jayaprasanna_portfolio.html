@@ -1,0 +1,532 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Jayaprasanna - Web Developer</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;700;800&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  *{margin:0;padding:0;box-sizing:border-box}
+  :root{
+    --bg:#0a0a0f;--surface:#13131a;--surface2:#1a1a24;
+    --accent:#00e5a0;--accent2:#7c3aed;--text:#f0f0f5;--muted:#888899;
+    --border:#ffffff12
+  }
+  html{scroll-behavior:smooth}
+  body{background:var(--bg);color:var(--text);font-family:'DM Sans',sans-serif;font-size:16px;line-height:1.7;overflow-x:hidden}
+
+  nav{position:fixed;top:0;left:0;right:0;z-index:100;display:flex;justify-content:space-between;align-items:center;padding:1.2rem 5%;background:#0a0a0fcc;backdrop-filter:blur(12px);border-bottom:1px solid var(--border)}
+  .logo{font-family:'Syne',sans-serif;font-weight:800;font-size:1.3rem;color:var(--accent);letter-spacing:-0.5px}
+  .nav-links{display:flex;gap:2rem;list-style:none}
+  .nav-links a{color:var(--muted);text-decoration:none;font-size:0.9rem;transition:color 0.2s}
+  .nav-links a:hover{color:var(--accent)}
+  .nav-cta{background:var(--accent);color:#000;padding:0.5rem 1.2rem;border-radius:6px;text-decoration:none;font-weight:500;font-size:0.9rem;transition:opacity 0.2s}
+  .nav-cta:hover{opacity:0.85}
+
+  .hero{min-height:100vh;display:flex;align-items:center;padding:8rem 5% 4rem;position:relative;overflow:hidden}
+  .hero::before{content:'';position:absolute;top:-50%;right:-20%;width:700px;height:700px;background:radial-gradient(circle, #7c3aed22 0%, transparent 65%);pointer-events:none}
+  .hero::after{content:'';position:absolute;bottom:-30%;left:-10%;width:500px;height:500px;background:radial-gradient(circle, #00e5a015 0%, transparent 65%);pointer-events:none}
+  .hero-content{max-width:700px;z-index:1}
+  .badge{display:inline-flex;align-items:center;gap:0.4rem;background:#00e5a015;border:1px solid #00e5a040;color:var(--accent);padding:0.35rem 1rem;border-radius:100px;font-size:0.8rem;margin-bottom:1.5rem}
+  .badge::before{content:'';width:7px;height:7px;background:var(--accent);border-radius:50%;animation:pulse 2s infinite}
+  @keyframes pulse{0%,100%{opacity:1}50%{opacity:0.3}}
+  h1{font-family:'Syne',sans-serif;font-size:clamp(2.8rem,6vw,4.5rem);font-weight:800;line-height:1.08;margin-bottom:1.2rem;letter-spacing:-2px}
+  h1 span{color:var(--accent)}
+  .hero-desc{color:var(--muted);font-size:1.1rem;max-width:540px;margin-bottom:2rem;line-height:1.8}
+  .hero-cta{display:flex;gap:1rem;flex-wrap:wrap}
+  .btn-primary{background:var(--accent);color:#000;padding:0.85rem 2rem;border-radius:8px;text-decoration:none;font-weight:500;font-size:0.95rem;transition:transform 0.2s,opacity 0.2s}
+  .btn-primary:hover{transform:translateY(-2px);opacity:0.9}
+  .btn-outline{border:1px solid var(--border);color:var(--text);padding:0.85rem 2rem;border-radius:8px;text-decoration:none;font-weight:400;font-size:0.95rem;transition:border-color 0.2s,color 0.2s}
+  .btn-outline:hover{border-color:var(--accent);color:var(--accent)}
+  .hero-stats{display:flex;gap:2.5rem;margin-top:3.5rem;padding-top:2.5rem;border-top:1px solid var(--border)}
+  .stat-num{font-family:'Syne',sans-serif;font-size:2rem;font-weight:800;color:var(--text);display:block}
+  .stat-label{color:var(--muted);font-size:0.85rem}
+
+  section{padding:5rem 5%}
+  .section-tag{color:var(--accent);font-size:0.8rem;font-weight:500;letter-spacing:2px;text-transform:uppercase;margin-bottom:0.8rem}
+  h2{font-family:'Syne',sans-serif;font-size:clamp(1.8rem,4vw,2.8rem);font-weight:800;letter-spacing:-1px;margin-bottom:1rem}
+  .section-desc{color:var(--muted);max-width:560px;margin-bottom:3rem;font-size:1rem}
+
+  .skills-bg{background:var(--surface)}
+  .skills-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:1rem}
+  .skill-card{background:var(--surface2);border:1px solid var(--border);border-radius:12px;padding:1.5rem 1.2rem;text-align:center;transition:border-color 0.3s,transform 0.2s}
+  .skill-card:hover{border-color:var(--accent);transform:translateY(-4px)}
+  .skill-icon{font-size:2rem;margin-bottom:0.8rem}
+  .skill-name{font-family:'Syne',sans-serif;font-size:1rem;font-weight:700;margin-bottom:0.3rem}
+  .skill-level{color:var(--accent);font-size:0.78rem}
+
+  .services-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:1.5rem}
+  .service-card{background:var(--surface);border:1px solid var(--border);border-radius:16px;padding:2rem;position:relative;overflow:hidden;transition:border-color 0.3s}
+  .service-card::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,var(--accent),var(--accent2));opacity:0;transition:opacity 0.3s}
+  .service-card:hover{border-color:#ffffff25}
+  .service-card:hover::before{opacity:1}
+  .service-num{font-family:'Syne',sans-serif;font-size:3rem;font-weight:800;color:#ffffff08;position:absolute;top:1rem;right:1.5rem}
+  .service-icon{font-size:1.8rem;margin-bottom:1rem}
+  .service-title{font-family:'Syne',sans-serif;font-size:1.1rem;font-weight:700;margin-bottom:0.6rem}
+  .service-desc{color:var(--muted);font-size:0.9rem;line-height:1.7}
+
+  .projects-bg{background:var(--surface)}
+  .projects-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:1.5rem}
+  .project-card{background:var(--bg);border:1px solid var(--border);border-radius:16px;overflow:hidden;transition:transform 0.2s,border-color 0.3s}
+  .project-card:hover{transform:translateY(-5px);border-color:#ffffff25}
+  .project-thumb{height:160px;display:flex;align-items:center;justify-content:center;font-size:3rem;position:relative}
+  .p1{background:linear-gradient(135deg,#0f2027,#203a43,#2c5364)}
+  .p2{background:linear-gradient(135deg,#1a1a2e,#16213e,#0f3460)}
+  .p3{background:linear-gradient(135deg,#0d1117,#161b22,#21262d)}
+  .p4{background:linear-gradient(135deg,#1e1b4b,#312e81,#4338ca)}
+  .p5{background:linear-gradient(135deg,#064e3b,#065f46,#047857)}
+  .project-info{padding:1.5rem}
+  .project-type{font-size:0.75rem;color:var(--accent);font-weight:500;letter-spacing:1px;text-transform:uppercase;margin-bottom:0.5rem}
+  .project-name{font-family:'Syne',sans-serif;font-size:1.1rem;font-weight:700;margin-bottom:0.5rem}
+  .project-desc{color:var(--muted);font-size:0.87rem;line-height:1.6}
+
+  .contact-wrap{display:grid;grid-template-columns:1fr 1fr;gap:4rem;align-items:start}
+  @media(max-width:700px){.contact-wrap{grid-template-columns:1fr}}
+  .contact-info{display:flex;flex-direction:column;gap:1.5rem}
+  .contact-item{display:flex;align-items:flex-start;gap:1rem}
+  .contact-icon{width:44px;height:44px;background:var(--surface2);border:1px solid var(--border);border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:1.1rem;flex-shrink:0}
+  .contact-label{font-size:0.8rem;color:var(--muted);margin-bottom:0.2rem}
+  .contact-value{font-weight:500;color:var(--text);font-size:0.95rem}
+  .contact-form{background:var(--surface);border:1px solid var(--border);border-radius:16px;padding:2rem;display:flex;flex-direction:column;gap:1rem}
+  .form-group{display:flex;flex-direction:column;gap:0.4rem}
+  .form-group label{font-size:0.85rem;color:var(--muted)}
+  .form-group input,.form-group textarea,.form-group select{background:var(--surface2);border:1px solid var(--border);border-radius:8px;padding:0.75rem 1rem;color:var(--text);font-family:'DM Sans',sans-serif;font-size:0.9rem;outline:none;transition:border-color 0.2s}
+  .form-group input:focus,.form-group textarea:focus{border-color:var(--accent)}
+  .form-group textarea{height:100px;resize:none}
+  .form-group select option{background:var(--surface2);color:var(--text)}
+  .form-submit{background:var(--accent);color:#000;border:none;padding:0.9rem;border-radius:8px;font-weight:600;font-size:0.95rem;cursor:pointer;font-family:'Syne',sans-serif;letter-spacing:0.3px;transition:opacity 0.2s}
+  .form-submit:hover{opacity:0.85}
+
+  .highlight-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:1rem;margin-top:2.5rem}
+  .highlight{background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:1.5rem;display:flex;align-items:flex-start;gap:1rem}
+  .h-icon{font-size:1.5rem}
+  .h-title{font-family:'Syne',sans-serif;font-size:0.95rem;font-weight:700;margin-bottom:0.25rem}
+  .h-desc{font-size:0.82rem;color:var(--muted)}
+
+  footer{padding:2rem 5%;border-top:1px solid var(--border);display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:1rem}
+  .footer-logo{font-family:'Syne',sans-serif;font-weight:800;color:var(--accent)}
+  .footer-copy{color:var(--muted);font-size:0.85rem}
+
+  @media(max-width:600px){
+    .hero-stats{flex-direction:column;gap:1.5rem}
+    nav{padding:1rem 5%}
+    .nav-links{display:none}
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="logo">JP.</div>
+  <ul class="nav-links">
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#services">Services</a></li>
+    <li><a href="#projects">Projects</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <a href="tel:7358405717" class="nav-cta">📞 Hire Me</a>
+</nav>
+
+<section class="hero">
+  <div class="hero-content">
+    <div class="badge">Available for freelance projects</div>
+    <h1>Hi, I'm<br><span>Jayaprasanna</span><br>Web Developer</h1>
+    <p class="hero-desc">B.Tech IT graduate who builds static & dynamic websites that convert visitors into clients. Clean code. Modern design. Results-driven.</p>
+    <div class="hero-cta">
+      <a href="#projects" class="btn-primary">View My Work</a>
+      <a href="#contact" class="btn-outline">Get Free Consultation</a>
+    </div>
+    <div class="hero-stats">
+      <div>
+        <span class="stat-num">5+</span>
+        <span class="stat-label">Website Types</span>
+      </div>
+      <div>
+        <span class="stat-num">24/7</span>
+        <span class="stat-label">Support Available</span>
+      </div>
+      <div>
+        <span class="stat-num">∞</span>
+        <span class="stat-label">Lifetime Support</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="skills" class="skills-bg">
+  <div class="section-tag">Tech Stack</div>
+  <h2>My Skills</h2>
+  <p class="section-desc">From database to design — I handle the full stack with these core technologies.</p>
+  <div class="skills-grid">
+    <div class="skill-card">
+      <div class="skill-icon">🐍</div>
+      <div class="skill-name">Python</div>
+      <div class="skill-level">Backend Logic</div>
+    </div>
+    <div class="skill-card">
+      <div class="skill-icon">🗄️</div>
+      <div class="skill-name">SQL</div>
+      <div class="skill-level">Databases</div>
+    </div>
+    <div class="skill-card">
+      <div class="skill-icon">🌐</div>
+      <div class="skill-name">HTML5</div>
+      <div class="skill-level">Structure</div>
+    </div>
+    <div class="skill-card">
+      <div class="skill-icon">🎨</div>
+      <div class="skill-name">CSS3</div>
+      <div class="skill-level">Styling</div>
+    </div>
+    <div class="skill-card">
+      <div class="skill-icon">⚡</div>
+      <div class="skill-name">JavaScript</div>
+      <div class="skill-level">Interactivity</div>
+    </div>
+  </div>
+</section>
+
+<section id="services">
+  <div class="section-tag">What I Build</div>
+  <h2>Website Services</h2>
+  <p class="section-desc">5 types of static & dynamic websites built for real business results — worth every rupee.</p>
+  <div class="services-grid">
+    <div class="service-card">
+      <div class="service-num">01</div>
+      <div class="service-icon">🏢</div>
+      <div class="service-title">Business / Landing Pages</div>
+      <div class="service-desc">Professional static websites to showcase your business, services, and build trust with customers.</div>
+    </div>
+    <div class="service-card">
+      <div class="service-num">02</div>
+      <div class="service-icon">🛒</div>
+      <div class="service-title">E-Commerce Websites</div>
+      <div class="service-desc">Dynamic online stores with product listings, cart, and order management built for sales.</div>
+    </div>
+    <div class="service-card">
+      <div class="service-num">03</div>
+      <div class="service-icon">📰</div>
+      <div class="service-title">Blog / Portfolio Sites</div>
+      <div class="service-desc">Content-driven websites with dynamic pages, CMS integration, and SEO-ready structure.</div>
+    </div>
+    <div class="service-card">
+      <div class="service-num">04</div>
+      <div class="service-icon">📊</div>
+      <div class="service-title">Admin Dashboards</div>
+      <div class="service-desc">Dynamic data dashboards with SQL-powered reports, charts, and user management systems.</div>
+    </div>
+    <div class="service-card">
+      <div class="service-num">05</div>
+      <div class="service-icon">📋</div>
+      <div class="service-title">Custom Web Forms</div>
+      <div class="service-desc">Lead capture, booking, inquiry forms with database storage and email notifications.</div>
+    </div>
+  </div>
+  <div class="highlight-grid">
+    <div class="highlight">
+      <div class="h-icon">🕐</div>
+      <div>
+        <div class="h-title">24/7 Call & Message Support</div>
+        <div class="h-desc">Reach me anytime — no waiting, no delays</div>
+      </div>
+    </div>
+    <div class="highlight">
+      <div class="h-icon">♾️</div>
+      <div>
+        <div class="h-title">Lifetime Support</div>
+        <div class="h-desc">Your website, supported forever after delivery</div>
+      </div>
+    </div>
+    <div class="highlight">
+      <div class="h-icon">💬</div>
+      <div>
+        <div class="h-title">Free Consultation</div>
+        <div class="h-desc">Talk requirements before paying a single rupee</div>
+      </div>
+    </div>
+    <div class="highlight">
+      <div class="h-icon">💰</div>
+      <div>
+        <div class="h-title">Worth for Money</div>
+        <div class="h-desc">Premium quality at honest freelancer pricing</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="projects" class="projects-bg">
+  <div class="section-tag">Portfolio</div>
+  <h2>Sample Projects</h2>
+  <p class="section-desc">Static and dynamic websites built with clean code and modern design.</p>
+  <div class="projects-grid">
+    <div class="project-card">
+      <div class="project-thumb p1">🏢</div>
+      <div class="project-info">
+        <div class="project-type">Static Website</div>
+        <div class="project-name">Business Landing Page</div>
+        <div class="project-desc">Clean HTML/CSS business website with contact form, services section, and mobile-responsive layout.</div>
+      </div>
+    </div>
+    <div class="project-card">
+      <div class="project-thumb p2">🛒</div>
+      <div class="project-info">
+        <div class="project-type">Dynamic Website</div>
+        <div class="project-name">E-Commerce Store</div>
+        <div class="project-desc">Full product listing, cart & checkout system with Python backend and SQL database integration.</div>
+      </div>
+    </div>
+    <div class="project-card">
+      <div class="project-thumb p3">📊</div>
+      <div class="project-info">
+        <div class="project-type">Dynamic Dashboard</div>
+        <div class="project-name">Admin Panel</div>
+        <div class="project-desc">Data management dashboard with SQL-powered reports, user roles, and real-time stats.</div>
+      </div>
+    </div>
+    <div class="project-card">
+      <div class="project-thumb p4">📰</div>
+      <div class="project-info">
+        <div class="project-type">Dynamic Website</div>
+        <div class="project-name">Blog / News Portal</div>
+        <div class="project-desc">Content management system with categories, search, and SEO-optimized dynamic pages.</div>
+      </div>
+    </div>
+    <div class="project-card">
+      <div class="project-thumb p5">📋</div>
+      <div class="project-info">
+        <div class="project-type">Static + Form</div>
+        <div class="project-name">Portfolio + Enquiry</div>
+        <div class="project-desc">Personal portfolio site with integrated contact form, email notifications, and database storage.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="contact">
+  <div class="section-tag">Get In Touch</div>
+  <h2>Let's Build Together</h2>
+  <p class="section-desc">Free consultation available. Tell me your requirements and get a quote.</p>
+  <div class="contact-wrap">
+    <div class="contact-info">
+      <div class="contact-item">
+        <div class="contact-icon">📞</div>
+        <div>
+          <div class="contact-label">Phone / WhatsApp</div>
+          <div class="contact-value">7358405717</div>
+        </div>
+      </div>
+      <div class="contact-item">
+        <div class="contact-icon">📧</div>
+        <div>
+          <div class="contact-label">Email</div>
+          <div class="contact-value">jayaprasanna@gmail.com</div>
+        </div>
+      </div>
+      <div class="contact-item">
+        <div class="contact-icon">🎓</div>
+        <div>
+          <div class="contact-label">Education</div>
+          <div class="contact-value">B.Tech Information Technology</div>
+        </div>
+      </div>
+      <div class="contact-item">
+        <div class="contact-icon">⚡</div>
+        <div>
+          <div class="contact-label">Availability</div>
+          <div class="contact-value">Full-time Freelancer — 24/7</div>
+        </div>
+      </div>
+      <div class="contact-item">
+        <div class="contact-icon">🆓</div>
+        <div>
+          <div class="contact-label">Consultation</div>
+          <div class="contact-value">Free — No commitment required</div>
+        </div>
+      </div>
+    </div>
+    <div class="contact-form">
+      <div class="form-group">
+        <label>Your Name</label>
+        <input type="text" id="f-name" placeholder="Enter your name">
+      </div>
+      <div class="form-group">
+        <label>Phone / Email</label>
+        <input type="text" id="f-contact" placeholder="Contact details">
+      </div>
+      <div class="form-group">
+        <label>Website Type Needed</label>
+        <select id="f-type">
+          <option>Business / Landing Page</option>
+          <option>E-Commerce Store</option>
+          <option>Blog / Portfolio</option>
+          <option>Admin Dashboard</option>
+          <option>Custom Web Form</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label>Your Requirements</label>
+        <textarea id="f-req" placeholder="Tell me about your project..."></textarea>
+      </div>
+      <button class="form-submit" onclick="submitForm()">Send Message →</button>
+      <div id="form-status" style="display:none;text-align:center;padding:0.6rem;border-radius:8px;font-size:0.9rem;margin-top:0.5rem"></div>
+    </div>
+
+<script>
+  // Load saved entries from localStorage
+  function getEntries() {
+    return JSON.parse(localStorage.getItem('jp_enquiries') || '[]');
+  }
+
+  function submitForm() {
+    var name = document.getElementById('f-name').value.trim();
+    var contact = document.getElementById('f-contact').value.trim();
+    var type = document.getElementById('f-type').value;
+    var req = document.getElementById('f-req').value.trim();
+
+    if (!name || !contact) {
+      showStatus('⚠️ Name & Contact required!', '#ff6b6b');
+      return;
+    }
+
+    var entry = {
+      Timestamp: new Date().toLocaleString('en-IN'),
+      Name: name,
+      'Phone/Email': contact,
+      'Website Type': type,
+      Requirements: req
+    };
+
+    var entries = getEntries();
+    entries.push(entry);
+    localStorage.setItem('jp_enquiries', JSON.stringify(entries));
+
+    // Clear form
+    document.getElementById('f-name').value = '';
+    document.getElementById('f-contact').value = '';
+    document.getElementById('f-req').value = '';
+
+    showStatus('✅ Message received! I will contact you soon.', 'var(--accent)');
+  }
+
+  function showStatus(msg, color) {
+    var el = document.getElementById('form-status');
+    el.style.display = 'block';
+    el.style.color = color;
+    el.style.background = color === 'var(--accent)' ? '#00e5a015' : '#ff6b6b15';
+    el.style.border = '1px solid ' + color;
+    el.textContent = msg;
+  }
+
+  function downloadExcel() {
+    var entries = getEntries();
+    if (entries.length === 0) { alert('No enquiries yet!'); return; }
+
+    var headers = ['Timestamp', 'Name', 'Phone/Email', 'Website Type', 'Requirements'];
+    var csv = headers.join(',') + '\n';
+    entries.forEach(function(e) {
+      csv += headers.map(function(h) {
+        return '"' + (e[h] || '').toString().replace(/"/g, '""') + '"';
+      }).join(',') + '\n';
+    });
+
+    // Add BOM for Excel to open properly
+    var blob = new Blob(['\uFEFF' + csv], { type: 'text/csv;charset=utf-8;' });
+    var url = URL.createObjectURL(blob);
+    var a = document.createElement('a');
+    a.href = url;
+    a.download = 'JP_Enquiries_' + new Date().toLocaleDateString('en-IN').replace(/\//g,'-') + '.csv';
+    a.click();
+    URL.revokeObjectURL(url);
+  }
+
+  // =====================
+  // SECRET ADMIN PAGE
+  // URL: yoursite.html#admin
+  // Password: JP@admin2025
+  // =====================
+  var ADMIN_PASS = 'JP@admin2025';
+
+  window.onload = function() {
+    if (window.location.hash === '#admin') {
+      showAdminPage();
+    }
+  };
+
+  function showAdminPage() {
+    var pass = prompt('🔐 Admin Login\n\nPassword enterபண்ணுங்க:');
+    if (pass === null) return; // cancelled
+    if (pass !== ADMIN_PASS) {
+      alert('❌ Wrong password!');
+      window.location.hash = '';
+      return;
+    }
+
+    // Build admin UI
+    var entries = getEntries();
+    var rows = entries.length === 0
+      ? '<tr><td colspan="6" style="text-align:center;color:#888;padding:2rem">No enquiries yet</td></tr>'
+      : entries.map(function(e, i) {
+          return '<tr>' +
+            '<td>' + (i+1) + '</td>' +
+            '<td>' + e['Timestamp'] + '</td>' +
+            '<td>' + e['Name'] + '</td>' +
+            '<td>' + e['Phone/Email'] + '</td>' +
+            '<td>' + e['Website Type'] + '</td>' +
+            '<td>' + (e['Requirements'] || '-') + '</td>' +
+            '</tr>';
+        }).join('');
+
+    document.body.innerHTML = `
+      <style>
+        *{margin:0;padding:0;box-sizing:border-box}
+        body{background:#0a0a0f;color:#f0f0f5;font-family:'DM Sans',sans-serif;padding:2rem}
+        h1{font-family:'Syne',sans-serif;color:#00e5a0;margin-bottom:0.3rem}
+        p{color:#888;margin-bottom:2rem;font-size:0.9rem}
+        table{width:100%;border-collapse:collapse;background:#13131a;border-radius:12px;overflow:hidden}
+        th{background:#00e5a0;color:#000;padding:0.9rem 1rem;text-align:left;font-weight:600;font-size:0.85rem}
+        td{padding:0.85rem 1rem;border-bottom:1px solid #ffffff10;font-size:0.87rem;color:#ccc;max-width:250px;word-wrap:break-word}
+        tr:last-child td{border-bottom:none}
+        tr:hover td{background:#1a1a24}
+        .btns{display:flex;gap:1rem;margin-bottom:1.5rem}
+        .btn-dl{background:#00e5a0;color:#000;border:none;padding:0.7rem 1.5rem;border-radius:8px;font-weight:600;cursor:pointer;font-size:0.9rem}
+        .btn-cl{background:transparent;color:#ff6b6b;border:1px solid #ff6b6b;padding:0.7rem 1.5rem;border-radius:8px;cursor:pointer;font-size:0.9rem}
+        .btn-back{background:transparent;color:#888;border:1px solid #333;padding:0.7rem 1.5rem;border-radius:8px;cursor:pointer;font-size:0.9rem}
+        .count{display:inline-block;background:#00e5a015;border:1px solid #00e5a040;color:#00e5a0;padding:0.2rem 0.8rem;border-radius:100px;font-size:0.8rem;margin-left:0.5rem}
+      </style>
+      <h1>🔐 Admin Panel <span class="count">${entries.length} Enquiries</span></h1>
+      <p>Jayaprasanna Portfolio — Secret Admin View</p>
+      <div class="btns">
+        <button class="btn-dl" onclick="adminDownload()">📥 Download Excel</button>
+        <button class="btn-cl" onclick="clearData()">🗑️ Clear All Data</button>
+        <button class="btn-back" onclick="window.location.href=window.location.pathname">← Back to Portfolio</button>
+      </div>
+      <table>
+        <thead><tr><th>#</th><th>Time</th><th>Name</th><th>Phone/Email</th><th>Website Type</th><th>Requirements</th></tr></thead>
+        <tbody>${rows}</tbody>
+      </table>
+    `;
+  }
+
+  function adminDownload() {
+    downloadExcel();
+  }
+
+  function clearData() {
+    if (confirm('⚠️ Are you sure? This will delete ALL enquiries!')) {
+      localStorage.removeItem('jp_enquiries');
+      alert('✅ All data cleared!');
+      location.reload();
+    }
+  }
+</script>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-logo">Jayaprasanna</div>
+  <div class="footer-copy">© 2025 · Full-time Freelancer · Web Developer</div>
+  <a href="tel:7358405717" style="color:var(--accent);text-decoration:none;font-size:0.9rem">📞 7358405717</a>
+</footer>
+
+</body>
+</html>
