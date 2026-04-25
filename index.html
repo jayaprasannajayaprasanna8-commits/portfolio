@@ -344,18 +344,22 @@
         </div>
       </div>
     </div>
-    <div class="contact-form">
+    <form class="contact-form" action="https://forminit.com/f/2fq4o5klbgy" method="POST">
       <div class="form-group">
         <label>Your Name</label>
-        <input type="text" id="f-name" placeholder="Enter your name">
+        <input type="text" name="fi-sender-fullName" placeholder="Enter your name" required>
       </div>
       <div class="form-group">
-        <label>Phone / Email</label>
-        <input type="text" id="f-contact" placeholder="Contact details">
+        <label>Email</label>
+        <input type="email" name="fi-sender-email" placeholder="your@email.com" required>
+      </div>
+      <div class="form-group">
+        <label>Phone Number</label>
+        <input type="text" name="fi-text-phone" placeholder="Your phone number" required>
       </div>
       <div class="form-group">
         <label>Website Type Needed</label>
-        <select id="f-type">
+        <select name="fi-text-websiteType">
           <option>Business / Landing Page</option>
           <option>E-Commerce Store</option>
           <option>Blog / Portfolio</option>
@@ -365,161 +369,11 @@
       </div>
       <div class="form-group">
         <label>Your Requirements</label>
-        <textarea id="f-req" placeholder="Tell me about your project..."></textarea>
+        <textarea name="fi-text-message" placeholder="Tell me about your project..."></textarea>
       </div>
-      <button class="form-submit" onclick="submitForm()">Send Message →</button>
-      <div id="form-status" style="display:none;text-align:center;padding:0.6rem;border-radius:8px;font-size:0.9rem;margin-top:0.5rem"></div>
-    </div>
+      <button type="submit" class="form-submit">Send Message →</button>
+    </form>
 
-<script>
-  // Load saved entries from localStorage
-  function getEntries() {
-    return JSON.parse(localStorage.getItem('jp_enquiries') || '[]');
-  }
-
-  function submitForm() {
-    var name = document.getElementById('f-name').value.trim();
-    var contact = document.getElementById('f-contact').value.trim();
-    var type = document.getElementById('f-type').value;
-    var req = document.getElementById('f-req').value.trim();
-
-    if (!name || !contact) {
-      showStatus('⚠️ Name & Contact required!', '#ff6b6b');
-      return;
-    }
-
-    var entry = {
-      Timestamp: new Date().toLocaleString('en-IN'),
-      Name: name,
-      'Phone/Email': contact,
-      'Website Type': type,
-      Requirements: req
-    };
-
-    var entries = getEntries();
-    entries.push(entry);
-    localStorage.setItem('jp_enquiries', JSON.stringify(entries));
-
-    // Clear form
-    document.getElementById('f-name').value = '';
-    document.getElementById('f-contact').value = '';
-    document.getElementById('f-req').value = '';
-
-    showStatus('✅ Message received! I will contact you soon.', 'var(--accent)');
-  }
-
-  function showStatus(msg, color) {
-    var el = document.getElementById('form-status');
-    el.style.display = 'block';
-    el.style.color = color;
-    el.style.background = color === 'var(--accent)' ? '#00e5a015' : '#ff6b6b15';
-    el.style.border = '1px solid ' + color;
-    el.textContent = msg;
-  }
-
-  function downloadExcel() {
-    var entries = getEntries();
-    if (entries.length === 0) { alert('No enquiries yet!'); return; }
-
-    var headers = ['Timestamp', 'Name', 'Phone/Email', 'Website Type', 'Requirements'];
-    var csv = headers.join(',') + '\n';
-    entries.forEach(function(e) {
-      csv += headers.map(function(h) {
-        return '"' + (e[h] || '').toString().replace(/"/g, '""') + '"';
-      }).join(',') + '\n';
-    });
-
-    // Add BOM for Excel to open properly
-    var blob = new Blob(['\uFEFF' + csv], { type: 'text/csv;charset=utf-8;' });
-    var url = URL.createObjectURL(blob);
-    var a = document.createElement('a');
-    a.href = url;
-    a.download = 'JP_Enquiries_' + new Date().toLocaleDateString('en-IN').replace(/\//g,'-') + '.csv';
-    a.click();
-    URL.revokeObjectURL(url);
-  }
-
-  // =====================
-  // SECRET ADMIN PAGE
-  // URL: yoursite.html#admin
-  // Password: JP@admin2025
-  // =====================
-  var ADMIN_PASS = 'JP@admin2025';
-
-  window.onload = function() {
-    if (window.location.hash === '#admin') {
-      showAdminPage();
-    }
-  };
-
-  function showAdminPage() {
-    var pass = prompt('🔐 Admin Login\n\nPassword enterபண்ணுங்க:');
-    if (pass === null) return; // cancelled
-    if (pass !== ADMIN_PASS) {
-      alert('❌ Wrong password!');
-      window.location.hash = '';
-      return;
-    }
-
-    // Build admin UI
-    var entries = getEntries();
-    var rows = entries.length === 0
-      ? '<tr><td colspan="6" style="text-align:center;color:#888;padding:2rem">No enquiries yet</td></tr>'
-      : entries.map(function(e, i) {
-          return '<tr>' +
-            '<td>' + (i+1) + '</td>' +
-            '<td>' + e['Timestamp'] + '</td>' +
-            '<td>' + e['Name'] + '</td>' +
-            '<td>' + e['Phone/Email'] + '</td>' +
-            '<td>' + e['Website Type'] + '</td>' +
-            '<td>' + (e['Requirements'] || '-') + '</td>' +
-            '</tr>';
-        }).join('');
-
-    document.body.innerHTML = `
-      <style>
-        *{margin:0;padding:0;box-sizing:border-box}
-        body{background:#0a0a0f;color:#f0f0f5;font-family:'DM Sans',sans-serif;padding:2rem}
-        h1{font-family:'Syne',sans-serif;color:#00e5a0;margin-bottom:0.3rem}
-        p{color:#888;margin-bottom:2rem;font-size:0.9rem}
-        table{width:100%;border-collapse:collapse;background:#13131a;border-radius:12px;overflow:hidden}
-        th{background:#00e5a0;color:#000;padding:0.9rem 1rem;text-align:left;font-weight:600;font-size:0.85rem}
-        td{padding:0.85rem 1rem;border-bottom:1px solid #ffffff10;font-size:0.87rem;color:#ccc;max-width:250px;word-wrap:break-word}
-        tr:last-child td{border-bottom:none}
-        tr:hover td{background:#1a1a24}
-        .btns{display:flex;gap:1rem;margin-bottom:1.5rem}
-        .btn-dl{background:#00e5a0;color:#000;border:none;padding:0.7rem 1.5rem;border-radius:8px;font-weight:600;cursor:pointer;font-size:0.9rem}
-        .btn-cl{background:transparent;color:#ff6b6b;border:1px solid #ff6b6b;padding:0.7rem 1.5rem;border-radius:8px;cursor:pointer;font-size:0.9rem}
-        .btn-back{background:transparent;color:#888;border:1px solid #333;padding:0.7rem 1.5rem;border-radius:8px;cursor:pointer;font-size:0.9rem}
-        .count{display:inline-block;background:#00e5a015;border:1px solid #00e5a040;color:#00e5a0;padding:0.2rem 0.8rem;border-radius:100px;font-size:0.8rem;margin-left:0.5rem}
-      </style>
-      <h1>🔐 Admin Panel <span class="count">${entries.length} Enquiries</span></h1>
-      <p>Jayaprasanna Portfolio — Secret Admin View</p>
-      <div class="btns">
-        <button class="btn-dl" onclick="adminDownload()">📥 Download Excel</button>
-        <button class="btn-cl" onclick="clearData()">🗑️ Clear All Data</button>
-        <button class="btn-back" onclick="window.location.href=window.location.pathname">← Back to Portfolio</button>
-      </div>
-      <table>
-        <thead><tr><th>#</th><th>Time</th><th>Name</th><th>Phone/Email</th><th>Website Type</th><th>Requirements</th></tr></thead>
-        <tbody>${rows}</tbody>
-      </table>
-    `;
-  }
-
-  function adminDownload() {
-    downloadExcel();
-  }
-
-  function clearData() {
-    if (confirm('⚠️ Are you sure? This will delete ALL enquiries!')) {
-      localStorage.removeItem('jp_enquiries');
-      alert('✅ All data cleared!');
-      location.reload();
-    }
-  }
-</script>
-  </div>
 </section>
 
 <footer>
